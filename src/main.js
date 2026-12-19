@@ -4,14 +4,14 @@ import { FontLoader } from '../vendor/FontLoader.js';
 import { TextGeometry } from '../vendor/TextGeometry.js';
 import { paperTexture, paperRelief, waxRelief, satinTexture, stoneTexture, letterTexture, glowTexture } from './textures.js';
 import { Music, RecordedTrack } from './audio.js';
-import { loadLetter } from './content.js';
+import { loadLetter } from './content.js?v=adams1';
 import { RibbonCloth,worldVertices,worldBounds,resolveCollision } from './physics.js';
 
 const $ = id => document.getElementById(id);
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const music = new Music();
 const couple=new RecordedTrack(()=>decryptMedia('./assets/couple.bin','mikaela-couple/v1'));
-let FAMILY_MESSAGE='',FAMILY_SIGNATURE='',secondLetter=null,readingSize=20,readingBase=20;
+let FAMILY_MESSAGE='',FAMILY_SIGNATURE='',secondLetter=null,thirdLetter=null,readingSize=20,readingBase=20;
 const state = { phase: 'loading', step: 1, drag: false, angleX: 0, angleY: 0, moved: false, progress: 0, frames: 0 };
 let renderer, scene, camera, envelope, flap, seal, ribbons, letter, letterHinge, pedestal, petals, particles, timeline, arrival, raf, numbers,holder;
 let mobile = innerWidth <= 760;
@@ -54,9 +54,16 @@ function showReading(){
     if(secondLetter){
       const title=`La lettre de ${secondLetter.author}`;
       $('second-letter-title').textContent=title;
-      $('second-letter-jump').textContent=`Lettre de ${secondLetter.author}`;
+      $('second-letter-jump').textContent=secondLetter.author;
       fillMessage($('second-letter-body'),secondLetter.message);
       $('second-letter-signature').textContent=secondLetter.author;
+    }
+    $('third-letter-tab').hidden=!thirdLetter;
+    if(thirdLetter){
+      $('third-letter-title').textContent=`La lettre de ${thirdLetter.author}`;
+      $('third-letter-tab').textContent=thirdLetter.author;
+      fillMessage($('third-letter-body'),thirdLetter.message);
+      $('third-letter-signature').textContent=thirdLetter.author;
     }
     readingBase=innerWidth<=760?18:20;setReadingSize(readingBase);selectLetter($('first-letter-tab'));
     letter.visible=false;$('reader-title').focus({preventScroll:true});
@@ -421,6 +428,7 @@ function fallback(reason){
     fillMessage(message,[secondLetter.message,secondLetter.author].join('\n\n'));
     body.append(title,message);
   }
+  if(thirdLetter){const title=document.createElement('h3'),message=document.createElement('div');title.textContent=`La lettre de ${thirdLetter.author}`;fillMessage(message,[thirdLetter.message,thirdLetter.author].join('\n\n'));body.append(title,message);}
   chapter(4);$('announcer').textContent='Version de lecture affichée. '+reason;console.warn(reason);
 }
 function spatialDiagnostics(){
@@ -440,7 +448,7 @@ function spatialDiagnostics(){
 async function init(){
   try{
     const content=await loadLetter();FAMILY_MESSAGE=String(content.message||'');FAMILY_SIGNATURE='Abraham';
-    secondLetter=content.secondLetter??null;
+    secondLetter=content.secondLetter?{...content.secondLetter,author:"Raphaël"}:null;thirdLetter=content.thirdLetter??null;
     songButton.hidden=!new URLSearchParams(location.hash.slice(1)).has('lettre');
     if(!songButton.hidden)enableArrivalMusic();
     const home=new URL(location.href);home.search='';document.querySelector('.brand').href=home.href;

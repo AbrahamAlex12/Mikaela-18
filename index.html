@@ -11,10 +11,10 @@
   <link rel="icon" type="image/svg+xml" href="./assets/monogram.svg">
   <link rel="preload" href="./assets/cormorant.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="./assets/cormorant-italic.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=mobile2">
   <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
   <script src="./vendor/gsap.min.js" defer></script>
-  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/main.js?v=mobile2"></script>
 </head>
 <body>
   <div id="experience" role="img" aria-label="Une enveloppe ivoire ornée d’un ruban bordeaux et d’un sceau M, sur un socle en pierre. Faites glisser pour l’observer, ou ouvrez-la avec le bouton."></div>
@@ -51,6 +51,7 @@
         <div class="reading-tabs" id="reading-tabs" role="tablist" aria-label="Choisir une lettre">
           <button type="button" id="first-letter-tab" role="tab" aria-selected="true" aria-controls="first-letter">Abraham</button>
           <button type="button" id="second-letter-jump" role="tab" aria-selected="false" aria-controls="second-letter" tabindex="-1" hidden></button>
+          <button type="button" id="third-letter-tab" role="tab" aria-selected="false" aria-controls="third-letter" tabindex="-1" hidden></button>
           <button type="button" id="memories-tab" role="tab" aria-selected="false" aria-controls="memories" tabindex="-1">Souvenirs</button>
         </div>
         <div class="reading-toolbar" id="font-options" role="group" aria-label="Taille du texte">
@@ -71,6 +72,11 @@
           <h2 id="second-letter-title" tabindex="-1"></h2>
           <div class="reading-body" id="second-letter-body"></div>
           <p class="reading-signature" id="second-letter-signature"></p>
+        </article>
+        <article class="reading-paper reading-second-paper" id="third-letter" role="tabpanel" hidden aria-labelledby="third-letter-tab">
+          <h2 id="third-letter-title" tabindex="-1"></h2>
+          <div class="reading-body" id="third-letter-body"></div>
+          <p class="reading-signature" id="third-letter-signature"></p>
         </article>
         <article class="reading-paper memories-paper" id="memories" role="tabpanel" hidden aria-labelledby="memories-tab">
           <h2>Nos souvenirs</h2>

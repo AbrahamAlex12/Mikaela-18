@@ -510,7 +510,7 @@ function updateSongButton(){
   const playing=couple.playing;
   songButton.setAttribute('aria-pressed',String(playing));
   songButton.setAttribute('aria-label',playing?'Mettre « Couple » en pause':'Écouter « Couple » de Rhove');
-  $('song-icon').textContent=playing?'Ⅱ':'▶';
+  $('song-icon').dataset.state=playing?'pause':'play';
 }
 
 function pauseSong(){
@@ -555,7 +555,7 @@ async function startSong({automatic=false}={}){
     if(!automatic){
       songButton.disabled=true;
       songButton.setAttribute('aria-busy','true');
-      $('song-icon').textContent='…';
+      $('song-icon').dataset.state='loading';
       if(!couple.duration)$('announcer').textContent='Chargement de « Couple ».';
     }
     if(!couple.audio.src && !await couple.prepare())return;

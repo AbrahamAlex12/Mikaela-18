@@ -1,0 +1,9 @@
+Paper001 material maps from ambientCG, by Lennart Demes.
+Source: https://ambientcg.com/view?id=Paper001
+License: Creative Commons CC0 1.0 Universal.
+License information: https://docs.ambientcg.com/license/
+License text: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+
+The color, OpenGL normal and roughness maps are included in WebP format.
+Original source resolution: 2048 x 1201. Mobile textures are reduced to
+1024 pixels wide at runtime, preserving their aspect ratio, to reduce GPU memory.

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f1e8de">
+  <meta name="description" content="Mikaela, chapitre 18. Une lettre, un souvenir, un nouveau monde.">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <title>Mikaela — Chapitre 18</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/monogram.svg">
+  <link rel="preload" href="./assets/cormorant.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="./assets/cormorant-italic.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script src="./vendor/gsap.min.js" defer></script>
+  <script type="module" src="./src/main.js"></script>
+</head>
+<body>
+  <div id="experience" role="img" aria-label="Une enveloppe ivoire ornée d’un ruban bordeaux et d’un sceau M, sur un socle en pierre. Faites glisser pour l’observer, ou ouvrez-la avec le bouton."></div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+  <header class="header">
+    <a class="brand" href="./" aria-label="Mikaela, revenir au début">
+      <span class="monogram">M<span class="monogram-star">✧</span></span>
+      <span class="brand-copy">MIKAELA<span>CHAPITRE DIX-HUIT</span></span>
+    </a>
+    <div class="header-actions">
+      <button class="sound" id="sound" type="button" aria-pressed="false" aria-label="Activer la musique instrumentale">
+        <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span id="sound-label">Ambiance</span><span class="sound-state" id="sound-state">SON OFF</span>
+      </button>
+      <button class="song-button" id="song-toggle" type="button" aria-pressed="false" aria-label="Écouter Couple de Rhove" hidden><span id="song-icon" aria-hidden="true">▶</span><span id="song-label">Couple</span></button>
+      <button class="help-button" id="help" type="button" aria-label="À propos de cette expérience">?</button>
+    </div>
+  </header>
+  <main>
+    <section class="intro" id="intro" aria-labelledby="hero-title">
+      <div class="eyebrow"><span></span> UNE FOIS DANS UNE VIE</div>
+      <h1 id="hero-title"><span class="name">Mikaela,</span><span class="headline-line">le monde</span><em>t’attend.</em></h1>
+      <p class="intro-copy">Dix-huit ans. Une infinité de possibles.<br>Et une lettre, rien que pour toi.</p>
+      <button type="button" class="open-button" id="open" disabled><span>Ouvrir ma lettre</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+      <div class="private-note"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 7V5a3.5 3.5 0 0 1 7 0v2M3.5 7h9v7h-9z"/></svg> Un secret à découvrir. Un souvenir à garder.</div>
+    </section>
+    <div class="edition" aria-hidden="true"><span>18</span><i>le plus beau des commencements</i></div>
+    <div class="object-label" id="object-label"><span class="object-label-line"></span><span>SCELLÉE AVEC AMOUR</span><span class="object-label-number">N° 018</span></div>
+    <div class="explore-hint" id="explore-hint"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="M2 10h28M6 6l-4 4 4 4M26 6l4 4-4 4"/></svg><span>Faites glisser pour explorer</span></div>
+    <section class="letter-ui" id="letter-ui" aria-label="Les lettres de Mikaela" hidden>
+      <span class="eyebrow letter-kicker">LES PLUS BELLES PAGES RESTENT À ÉCRIRE</span>
+      <div class="reading-controls" id="reading-toolbar" hidden>
+        <div class="reading-tabs" id="reading-tabs" role="tablist" aria-label="Choisir une lettre">
+          <button type="button" id="first-letter-tab" role="tab" aria-selected="true" aria-controls="first-letter">Abraham</button>
+          <button type="button" id="second-letter-jump" role="tab" aria-selected="false" aria-controls="second-letter" tabindex="-1" hidden></button>
+          <button type="button" id="memories-tab" role="tab" aria-selected="false" aria-controls="memories" tabindex="-1">Souvenirs</button>
+        </div>
+        <div class="reading-toolbar" id="font-options" role="group" aria-label="Taille du texte">
+          <span>Taille du texte</span>
+          <button type="button" id="text-smaller" aria-label="Réduire la taille du texte">A−</button>
+          <output id="text-size" aria-live="polite">100 %</output>
+          <button type="button" id="text-larger" aria-label="Agrandir le texte">A+</button>
+        </div>
+      </div>
+      <div class="reading-scroll" id="reading-scroll" hidden tabindex="0" role="region" aria-label="Lettres d’anniversaire">
+        <article class="reading-paper" id="first-letter" role="tabpanel" aria-labelledby="first-letter-tab">
+          <h2 id="reader-title" tabindex="-1">Mikaela</h2>
+          <p class="reading-age">18 ans</p>
+          <div class="reading-body" id="reading-body"></div>
+          <p class="reading-signature" id="reading-signature"></p>
+        </article>
+        <article class="reading-paper reading-second-paper" id="second-letter" role="tabpanel" hidden aria-labelledby="second-letter-jump">
+          <h2 id="second-letter-title" tabindex="-1"></h2>
+          <div class="reading-body" id="second-letter-body"></div>
+          <p class="reading-signature" id="second-letter-signature"></p>
+        </article>
+        <article class="reading-paper memories-paper" id="memories" role="tabpanel" hidden aria-labelledby="memories-tab">
+          <h2>Nos souvenirs</h2>
+          <button type="button" class="memories-open" id="memories-open">Charger le film</button>
+          <p id="memories-status" class="memories-status" role="status"></p>
+          <video id="memories-video" controls playsinline preload="metadata" aria-label="Mikaela, un film de nos souvenirs" hidden></video>
+        </article>
+      </div>
+      <button class="replay" id="replay" type="button">Revoir l’ouverture</button>
+    </section>
+    <div class="loading" id="loading" role="status"><span class="loading-line"></span><span>Votre écrin prend vie…</span></div>
+    <div class="fallback" id="fallback" hidden><span class="eyebrow">CHAPITRE DIX-HUIT</span><h2>Mikaela</h2><p>18 ans</p><div class="fallback-body"></div><button id="fallback-retry" type="button">Réessayer l’expérience 3D</button></div>
+  </main>
+  <footer class="footer">
+    <div class="chapter" aria-live="polite"><span id="chapter-number">01</span><span class="chapter-divider"></span><span id="chapter-name">L’arrivée</span></div>
+    <div class="chapter-progress" aria-label="Progression de l’expérience"><span class="active" data-step="1"></span><span data-step="2"></span><span data-step="3"></span><span data-step="4"></span></div>
+    <span class="footer-note">POUR TOUS LES JOURS À VENIR <span aria-hidden="true">✧</span></span>
+  </footer>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="about"><button class="close-dialog" id="close-about" aria-label="Fermer">×</button><span class="eyebrow">UN INSTANT SUSPENDU</span><h2>Tout commence<br>avec <em>toi.</em></h2><p>Fais glisser l’enveloppe pour en découvrir les détails. Touche le sceau, ou choisis « Ouvrir ma lettre », pour découvrir tes lettres.</p><p>« Couple » accompagne la lecture. Si le son attend un geste, appuie sur « Couple » pour le lancer. Le bouton « Couple » permet de le mettre en pause.</p><span class="about-signature">Mikaela · Chapitre 18</span></dialog>
+</body>
+</html>
